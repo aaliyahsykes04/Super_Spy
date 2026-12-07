@@ -1,0 +1,59 @@
+newmtl Asphalt
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/asphalt.png
+
+newmtl Sidewalk
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/sidewalk.png
+
+newmtl Floor_Concrete
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/lot_concrete.png
+
+newmtl Paint_Yellow
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/paint_yellow.png
+
+newmtl Paint_White
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/paint_white.png
+
+newmtl Facade_Brick
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/facade_brick.png
+
+newmtl Facade_Concrete
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/facade_concrete.png
+
+newmtl Facade_Tan
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/facade_tan.png
+
+newmtl Roof_Tar
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/roof_tar.png
+
+newmtl Metal_Rust
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/metal_rust.png

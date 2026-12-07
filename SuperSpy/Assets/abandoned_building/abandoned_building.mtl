@@ -1,0 +1,35 @@
+newmtl Brick_Exterior
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/brick_exterior.png
+
+newmtl Plaster_Interior
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/plaster_interior.png
+
+newmtl Floor_Concrete
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/floor_concrete.png
+
+newmtl Roof_Tar
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/roof_tar.png
+
+newmtl Props_Wood
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/props_wood.png
+
+newmtl Boards_Wood
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/boards_wood.png

@@ -1,0 +1,13 @@
+BRIEFCASE SPAWN POINTS (suggested)
+Coordinates are in meters in the model's own space: x = left to right across the front,
+z = front to back, y = height. Place the building at (0,0,0) in Unity and these match.
+Put an empty GameObject at each spot and have the game pick one at random each run.
+
+1. Floor 1 (ground)  back middle room       x 13.5, y 0.4,  z 10.0
+2. Floor 2           front right office     x 18.0, y 3.8,  z 4.5
+3. Floor 2           back left office       x 5.0,  y 3.8,  z 10.0
+4. Floor 3           front left office      x 5.5,  y 7.2,  z 1.5
+5. Floor 3           back right office      x 17.0, y 7.2,  z 12.8
+6. Floor 4 (top)     apartment back room    x 12.0, y 10.6, z 12.5
+
+Floors are 3.4 m apart. Floor tops sit at y = 0.3, 3.7, 7.1, 10.5.
