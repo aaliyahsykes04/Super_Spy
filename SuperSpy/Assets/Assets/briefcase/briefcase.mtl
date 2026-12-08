@@ -1,0 +1,29 @@
+newmtl Leather_Black
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/leather_black.png
+
+newmtl Chrome
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/chrome.png
+
+newmtl Brass
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/brass.png
+
+newmtl Metal_Dark
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/metal_dark.png
+
+newmtl Stitch
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+map_Kd textures/stitch.png
