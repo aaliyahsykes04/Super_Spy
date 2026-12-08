@@ -1,54 +1,64 @@
 using UnityEngine;
 
+// Put this on anything that can be hurt: thugs and the player.
 public class Health : MonoBehaviour
 {
+    public float maxHealth = 30f;   // How much damage it takes to kill this thing
+    public bool isEnemy = true;     // Tick for thugs. Leave OFF for the player.
 
-    public float maxHealth = 30f; // how much damage the thug can take before dying
-    public bool isEnemy = true; // whether this health component belongs to an enemy or not
+    float current;   // Health left right now
+    bool isDead;     // Remembers if we've died, so death only happens once
 
-    float current; //health left right now
-    bool isDead;  //remember if this character is dead, so we don't try to kill them again
+    // Two "radio broadcasts". Other scripts can listen for them.
+    public static event System.Action OnEnemyKilled;
+    public static event System.Action OnPlayerDied;
 
-    public static event System.Action OnEnemyKilled; //event that is called when an enemy is killed, so that other scripts can listen for it
+    // Read-only windows into the private values, so the HUD can read them
+    // but can't change them. "get" means "you may read this."
+    public float Current { get { return current; } }
+    public bool IsDead { get { return isDead; } }
 
-    // Start is called before the first frame update
-    void Start()
+    // Awake runs even before Start, so health is set before anything reads it.
+    void Awake()
     {
-        current = maxHealth; //start with full health
+        current = maxHealth;
     }
 
-    // Update is called once per frame
+    // The thug and player shots call this by name through SendMessage("TakeDamage", ...).
     public void TakeDamage(float amount)
     {
-        if (isDead) return; //if already dead, don't do anything
-        current -= amount; //reduce health by the amount of damage taken
-        if(current <= 0f) //if health is zero or below, then the character is dead
-        {
-            Die();
-        }
-
+        if (isDead) return;      // Already dead, ignore extra hits
+        current -= amount;       // Subtract the damage
+        if (current <= 0f) Die();
     }
 
-    void Die ()
+    void Die()
     {
-        isDead = true; //remember that this character is dead, so we don't try to kill them again
-        
-        if(isEnemy) //if this is an enemy, then we want to notify other scripts that an enemy was killed
+        isDead = true;
+
+        if (isEnemy)
         {
-            //Stop the thug from shooting, so that it doesn't keep shooting after it is dead
-            ThugShooter shooter = GetComponent<ThugShooter>(); //get the ThugShooter component on this game object, if it has one
+            // Stop him shooting. GetComponent finds another script on this same object.
+            ThugShooter shooter = GetComponent<ThugShooter>();
             if (shooter != null) shooter.enabled = false;
 
-            //turn off the collider, so that the player can't bump into the dead thug and get stuck
-            Collider c = GetComponent<Collider>(); //get the collider on this game object, if it has one
+            // Turn off his collider so you can't bump into or shoot a corpse.
+            Collider c = GetComponent<Collider>();
             if (c != null) c.enabled = false;
 
-            transform.Rotate(Vector3.right, 90f); //rotate the dead thug to lie flat on the ground
+            // Tip him over onto his back. The pivot is at his feet, so he falls like a log.
+            transform.Rotate(-90f, 0f, 0f);
 
-            if (OnEnemyKilled != null) OnEnemyKilled(); //call the event to notify other scripts that an enemy was killed
+            // Tell anyone listening that an enemy died (the level counter, later).
+            if (OnEnemyKilled != null) OnEnemyKilled();
 
-            Destroy(gameObject, 3f); //destroy the dead thug after 3 seconds, so that it doesn't clutter up the scene
-
+            // Remove the body from the game after 3 seconds.
+            Destroy(gameObject, 3f);
+        }
+        else
+        {
+            // This is the player. Tell anyone listening (our HUD) that we died.
+            if (OnPlayerDied != null) OnPlayerDied();
         }
     }
 }
